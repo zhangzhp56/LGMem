@@ -136,7 +136,3 @@ Replace `100K` with `500K` or `1M` for the other scales. See the [reproduction g
   year={2027}
 }
 ```
-
-## License
-
-[MIT License](LICENSE) · [BEAM license notice](src/lgmem/evaluation/BEAM_LICENSE)
