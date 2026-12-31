@@ -1,0 +1,68 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+secrets*
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.venv-*/
+*.egg-info/
+build/
+dist/
+/data/
+venv/
+env/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local test coverage artifacts
+.coverage
+htmlcov/
+
+# Experiment tracking, caches, and generated outputs
+.cache/
+.memos/
+wandb/
+logs/
+run_logs/
+checkpoints/
+outputs/
+*.log
+
+# Keep local runs out of the five published result files.
+results/*
+!results/longmemeval.jsonl
+!results/longmemeval_qwen3_6.jsonl
+!results/beam_100k.jsonl
+!results/beam_500k.jsonl
+!results/beam_1m.jsonl
+
+# Large model and data artifacts
+downloads/
+external/
+models/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.parquet
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3

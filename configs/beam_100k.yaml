@@ -1,0 +1,113 @@
+# Canonical configuration for the primary BEAM-100K result (400 questions).
+dataset_path: ../data/beam_100k.json
+output_path: ../outputs/beam_100k/result.json
+ratio: 1.0
+start_idx: 0
+end_idx: 20
+
+segment_turns: 1
+max_sentence_chars: 700
+
+retrieve_k: 30
+append_top_supporting_sentences_to_evidence: true
+evidence_sentence_k: 5
+evidence_max_chars: 1200
+
+anchor_backend: hybrid
+ner_backend: spacy
+spacy_model: en_core_web_trf
+sentence_splitter: spacy
+spacy_gpu_id: 0
+spacy_require_gpu: true
+spacy_batch_size: 64
+allow_ner_fallback: false
+
+textrank_scope: sentence
+textrank_top_k_per_text: 24
+textrank_top_k_per_sentence: 3
+textrank_min_score: 0.01
+textrank_min_tokens: 1
+textrank_max_tokens: 5
+textrank_min_chars: 3
+max_entities_per_text: 50
+
+similarity_backend: sentence_transformer
+embedding_model_name: sentence-transformers/all-MiniLM-L6-v2
+seed_top_k: 32
+seed_similarity_threshold: 0.4
+linearrag_filter_cardinal_ordinal: true
+allow_seed_embedding_fallback: false
+reverse_seed_weight: 1.0
+reverse_seed_max_entities_per_sentence: 5
+reverse_seed_max_hops: 1
+no_seed_fallback_mode: dense_sentence_reverse_seed
+no_seed_dense_sentence_top_k: 3
+no_seed_dense_sentence_threshold: 0.5
+
+max_hops: 2
+top_k_sentences_per_entity: 3
+iteration_threshold: 0.5
+sentence_aggregate: sum_top_m
+sentence_top_m: 3
+length_penalty: log_tokens
+graph_weight: 1.0
+dense_weight: 0.15
+recency_weight: 0.05
+
+answer_backend: openai_compatible
+answer_prompt_mode: beam_final_answer
+llm_model: gpt-5.6-luna
+llm_api_key_env: OPENAI_API_KEY
+llm_base_url_env: OPENAI_BASE_URL
+llm_enable_thinking: false
+response_temperature: 0.0
+response_max_tokens: 1024
+answer_context_max_chars: 64000
+
+iterative_retrieval_enabled: true
+iterative_retrieval_max_rounds: 3
+iterative_retrieval_max_subqueries_per_round: 3
+iterative_retrieval_confidence_threshold: 0.75
+iterative_retrieval_final_evidence_k: 20
+iterative_retrieval_preserve_initial_top_n: 5
+iterative_retrieval_filter_threshold: 40
+iterative_retrieval_filter_target_k: 20
+iterative_retrieval_repeat_bonus_weight: 0.15
+iterative_retrieval_reflection_temperature: 0.0
+iterative_retrieval_reflection_max_tokens: 4000
+iterative_retrieval_context_max_chars: 64000
+iterative_retrieval_evidence_preview_chars: 1200
+iterative_retrieval_stop_on_no_new_evidence: true
+iterative_retrieval_block_irrelevant_enabled: true
+iterative_retrieval_block_irrelevant_confidence_threshold: 0.85
+iterative_retrieval_state_summary_enabled: true
+iterative_retrieval_include_state_in_final_answer: true
+iterative_retrieval_state_max_chars: 2500
+
+post_retrieval_time_normalization: true
+time_normalization_mode: direct_replace
+temporal_answer_prompt: true
+time_normalization_max_notes: 12
+time_normalization_query_keywords:
+  - when
+  - how long
+  - how many days
+  - how many weeks
+  - how many months
+  - how many years
+  - passed
+  - elapsed
+  - since
+  - before
+  - after
+  - today
+  - yesterday
+  - tomorrow
+  - latest
+  - current
+  - recently
+  - most recent
+  - order
+
+# Retry an empty final answer once at a higher cap.
+empty_answer_retry_tokens: 2048

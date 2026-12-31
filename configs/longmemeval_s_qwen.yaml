@@ -1,0 +1,3 @@
+extends: longmemeval.yaml
+output_path: ../outputs/longmemeval_qwen3_6/result.json
+llm_model: Qwen3.6-27B-FP8

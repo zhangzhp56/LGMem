@@ -1,0 +1,4 @@
+extends: beam_100k.yaml
+dataset_path: ../data/beam_500k.json
+output_path: ../outputs/beam_500k/result.json
+end_idx: 35

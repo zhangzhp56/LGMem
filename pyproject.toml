@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lgmem"
+version = "0.1.0"
+description = "LGMem reproducibility package for LongMemEval-S and BEAM"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "numpy==1.26.2",
+  "openai==1.91.0",
+  "PyYAML==6.0.3",
+  "python-dotenv==1.1.1",
+  "sentence-transformers==4.1.0",
+  "spacy==3.8.14",
+  "pytextrank==3.3.0",
+  "torch==2.6.0",
+  "transformers==4.51.3",
+  "tqdm==4.68.2",
+]
+
+[project.optional-dependencies]
+cuda12 = ["cupy-cuda12x==12.3.0"]
+
+[project.scripts]
+lgmem = "lgmem.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"lgmem.evaluation" = ["longmemeval_official_judge.json", "BEAM_LICENSE"]
